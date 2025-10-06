@@ -1,0 +1,44 @@
+# 0-Shell
+
+## Overview
+`0-shell` is a small unix-like shell implemented from scratch in Rust, designed to run some core unix commands.
+
+## Features
+- Display a prompt (`$ `) and wait for user input.
+- parse & excute basic unix commands :
+    - `echo`
+    - `cd`
+    - `ls` with (`-l` + `-a` + `-F`)
+    - `pwd`
+    - `cat`
+    - `cp`
+    - `rm` with (`-r`)
+    - `mv`
+    - `mkdir`
+    - `exit`
+- handle EOF (Ctrl + D) to exit the shell
+- provide error messages for unrecognized commands.
+
+> **NOTE** : No external binaries or system calls that spawn them
+
+> **NOTE** : If a command is unrecognized, print:
+Command '<name>' not found
+
+> **NOTE** : Only basic command syntax is required
+(No piping |, no redirection >, no globbing *, etc.)
+
+> **NOTE** : Shell behavior should align with Unix conventions
+
+> **NOTE** : NO crashing
+
+## Installation 
+1. Ensure you have `Rust` & `Cargo` installed.
+    - You can install Rust by following the instructions at [rustup.rs](https://rustup.rs/).
+
+2. Clone this repo:
+```bash
+    git clone <repository-url>
+    cd 0-shell
+    cd shell0
+```
+
