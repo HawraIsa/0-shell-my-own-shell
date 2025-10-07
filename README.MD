@@ -42,3 +42,20 @@ Command '<name>' not found
     cd shell0
 ```
 
+## File Structure
+
+shell0/
+├── Cargo.toml
+└── src/
+    ├── main.rs         # shell start + `exit` command
+    ├── commands/
+    │   ├── mod.rs      # connect all command files + execute command function
+    │   ├── echo.rs     # `echo` (print text)
+    │   ├── pwd.rs      # `pwd`  (show current directory)
+    │   ├── cd.rs       # `cd`   (change directory)
+    │   ├── ls.rs       # `ls`   (list files)
+    │   ├── mkdir.rs    # `mkdir`(create a directory)
+    │   ├── rm.rs       # `rm`   (remove file)
+    │   ├── mv.rs       # `mv`   (move/rename file)
+    │   └── cp.rs       # `cp`   (copy file)
+

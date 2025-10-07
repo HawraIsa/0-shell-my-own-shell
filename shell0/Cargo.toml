@@ -4,3 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+name = "0-shell"      # name for the binary
+path = "src/main.rs"  # path to the main file
+
