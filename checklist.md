@@ -1,26 +1,26 @@
 ### Checklist
 
 #### Core Requirements
-- [ ] Display a prompt (`$ `) and wait for user input
-- [ ] Parse and execute user commands
+- [x] Display a prompt (`$ `) and wait for user input
+- [x] Parse and execute user commands
 - [ ] Return to the prompt ONLY after command execution completes
 - [ ] Handle Ctrl + D (EOF) to exit the shell
 - [ ] Implement the following commands:
-  - [ ] `echo`
+  - [x] `echo`
   - [ ] `cd`
   - [ ] `ls`
     - [ ] `ls -l`
     - [ ] `ls -a`
     - [ ] `ls -F`
-  - [ ] `pwd`
+  - [x] `pwd`
   - [ ] `cat`
   - [ ] `cp`
   - [ ] `rm`
     - [ ] `rm -r`
   - [ ] `mv`
   - [ ] `mkdir`
-  - [ ] `exit`
-- [ ] Display an error message for unrecognized commands without crashing
+  - [x] `exit`
+- [x] Display an error message for unrecognized commands without crashing
 
 #### Bonus Features
 - [ ] Handle Ctrl + C

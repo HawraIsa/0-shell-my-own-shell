@@ -40,6 +40,10 @@ Command '<name>' not found
     git clone <repository-url>
     cd 0-shell
     cd shell0
+
+    # run shell
+    cargo run --bin shell0
+
 ```
 
 ## File Structure
@@ -59,3 +63,22 @@ shell0/
     │   ├── mv.rs       # `mv`   (move/rename file)
     │   └── cp.rs       # `cp`   (copy file)
 
+## Testing All Commands
+
+```bash
+# run shell
+cargo run --bin shell0
+
+# test `echo` command
+echo "something!"     
+echo hello
+echo something else
+
+# test `pwd` command
+pwd
+
+# test `ls` command
+ls
+
+
+```

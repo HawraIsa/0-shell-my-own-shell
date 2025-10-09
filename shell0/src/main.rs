@@ -1,12 +1,13 @@
 use std::io::{self, Write};  // input/output operations
-use std::fs;                 // file system operations
-use std::env;               // interaction with env
+use colored::*; 
+
+mod commands;       // import commands module
 
 fn main() {
     // start an infinit loop to keep shell running
     loop {
-        // display shell prompt symbol
-        print!("$ ");
+        // display shell prompt symbol --> red color
+        print!("{}","0_Shell$ ".bright_blue());
         // force any buffered output to ensure text is immediatly displayed
         io::stdout().flush().unwrap();
 
@@ -28,7 +29,24 @@ fn main() {
             break;  // exit the shell if user types `exit`
         }
 
+        // split input into command arguments
+        let parts: Vec<&str> = input.split_whitespace().collect();
+        let command = parts[0]; // the command is the first part
+        let args = &parts[1..];  // the rest are arguments
+
+        match command {
+            "echo" => {
+                if args.is_empty() {
+                    println!("echo: missing arguments");
+                }
+            },
+            "pwd" => commands::pwd::execute(),
+            "ls" => commands::ls::execute(),
+            _ => println!("{}: command not found", command.yellow()),
+        }
+
+
         // run command based on user input
-        execute_command(input);
+        commands::execute_command(input);
     }
 }

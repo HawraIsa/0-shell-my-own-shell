@@ -3,7 +3,9 @@ name = "shell0"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
-name = "0-shell"      # name for the binary
+[[bin]]
+name = "shell0"      # name for the binary
 path = "src/main.rs"  # path to the main file
 
+[dependencies] 
+colored = "2.0"     # colored crate

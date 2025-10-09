@@ -9,5 +9,7 @@ pub mod cp;
 
 // excute commands based on user input
 pub fn execute_command(input: &str) {
-    /////  call commands from input to excute it
+   if input.starts_with("echo ") {
+    echo::execute(input);   // call echo command
+   }
 }
