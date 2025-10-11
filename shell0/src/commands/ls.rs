@@ -1,16 +1,21 @@
 use std::fs; // file system operations
+//use std::path::Path;
+use colored::Colorize;  // path handling
 
 pub fn execute() {
     // read the current directory
     match fs::read_dir(".") {
         Ok(entries) => {
-            let mut files: Vec<String> = Vec::new();
+            // tuple for name & is_dir
+            let mut files: Vec<(String,bool)> = Vec::new();
 
             for entry in entries {
                 match entry {
                     Ok(entry) => {
+                        let file_name = entry.file_name().to_string_lossy().into_owned();
+                        let is_dir = entry.file_type().map(|ft| ft.is_dir()).unwrap_or(false);
                         // collect file/directory names
-                        files.push(entry.file_name().to_string_lossy().into_owned());
+                        files.push((file_name, is_dir));
 
                         // print file/directory name
                         //println!("{}", entry.file_name().to_string_lossy());
@@ -21,14 +26,21 @@ pub fn execute() {
                 }
             }
             // print files in a formatted grid just like the real ls
-            let max_length = files.iter().map(|f| f.len()).max().unwrap_or(0);
+            let max_length = files.iter().map(|(f, _)| f.len()).max().unwrap_or(0);
             // assume a fixed width of 80 chars
-            let columns = 80 / (max_length + 1);
+            let columns = 80 / (max_length + 2);
             let mut count = 0;
 
-            for file in files {
+            for (file, is_dir )in files {
+
+                let formatted_file = if is_dir {
+                    file.blue() // directories in blue
+                } else {
+                    file.normal()
+                };
+
                 // align to the left
-                print!("{:<width$}", file, width = max_length);
+                print!(" {:<width$} ", formatted_file, width = max_length);
                 count += 1;
 
                 // print a new line if we reach the column limit
