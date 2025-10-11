@@ -7,7 +7,7 @@
 - [ ] Handle Ctrl + D (EOF) to exit the shell
 - [ ] Implement the following commands:
   - [x] `echo`
-  - [ ] `cd`
+  - [x] `cd`
   - [ ] `ls`
     - [ ] `ls -l`
     - [ ] `ls -a`
@@ -15,7 +15,7 @@
   - [x] `pwd`
   - [ ] `cat`
   - [ ] `cp`
-  - [ ] `rm`
+  - [x] `rm`
     - [ ] `rm -r`
   - [ ] `mv`
   - [ ] `mkdir`

@@ -42,6 +42,8 @@ fn main() {
             },
             "pwd" => commands::pwd::execute(),
             "ls" => commands::ls::execute(),
+            "cd" => commands::cd::execute(args),
+            "rm" => commands::rm::execute(args),
             _ => println!("{}: command not found", command.yellow()),
         }
 
