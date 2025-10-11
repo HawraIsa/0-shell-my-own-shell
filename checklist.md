@@ -16,7 +16,7 @@
   - [ ] `cat`
   - [ ] `cp`
   - [x] `rm`
-    - [ ] `rm -r`
+    - [x] `rm -r`
   - [ ] `mv`
   - [ ] `mkdir`
   - [x] `exit`
