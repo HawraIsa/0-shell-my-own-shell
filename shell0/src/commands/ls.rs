@@ -25,6 +25,10 @@ pub fn execute() {
                     }
                 }
             }
+
+            // sort files a to z
+            files.sort_by(|a, b| a.0.cmp(&b.0));
+
             // print files in a formatted grid just like the real ls
             let max_length = files.iter().map(|(f, _)| f.len()).max().unwrap_or(0);
             // assume a fixed width of 80 chars
@@ -32,9 +36,9 @@ pub fn execute() {
             let mut count = 0;
 
             for (file, is_dir )in files {
-
+                // format file name based on whether its a directory
                 let formatted_file = if is_dir {
-                    file.blue() // directories in blue
+                    file.green() // directories in green
                 } else {
                     file.normal()
                 };
