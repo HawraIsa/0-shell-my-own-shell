@@ -17,7 +17,7 @@
   - [ ] `cp`
   - [x] `rm`
     - [x] `rm -r`
-  - [ ] `mv`
+  - [x] `mv`
   - [x] `mkdir`
   - [x] `exit`
 - [x] Display an error message for unrecognized commands without crashing

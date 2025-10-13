@@ -37,7 +37,7 @@ fn main() {
         match command {
             "echo" => {
                 if args.is_empty() {
-                    println!("echo: missing arguments");
+                    println!("{}", "echo: missing arguments".yellow());
                 }
             },
             "pwd" => commands::pwd::execute(),
@@ -46,6 +46,7 @@ fn main() {
             "rm" => commands::rm::execute(args),
             "mkdir" => commands::mkdir::execute(args),
             "cat" => commands::cat::execute(args),
+            "mv" => commands::mv::execute(args),
             _ => println!("{}: command not found", command.yellow()),
         }
 
