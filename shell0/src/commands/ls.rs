@@ -30,10 +30,18 @@ pub fn execute() {
             files.sort_by(|a, b| a.0.cmp(&b.0));
 
             // print files in a formatted grid just like the real ls
-            let max_length = files.iter().map(|(f, _)| f.len()).max().unwrap_or(0);
-            // assume a fixed width of 80 chars
-            let columns = 80 / (max_length + 2);
-            let mut count = 0;
+            let max_length = files
+            .iter()
+            .map(|(f, _)| f.len())
+            .max()
+            .unwrap_or(0);
+
+            // assume a fixed width of 80 chars, ensure >= 1 column
+            let col_width = max_length + 2;
+            let mut columns = if col_width == 0 { 1 } else { 80 / col_width };
+            if columns == 0 { columns = 1; }
+
+            let mut count = 0usize;
 
             for (file, is_dir )in files {
                 // format file name based on whether its a directory
@@ -43,9 +51,15 @@ pub fn execute() {
                     file.normal()
                 };
 
+                // pad using *raw* visible length to avoid counting ANSI codes
+                let visible_len = file.chars().count();
+                let pad = max_length.saturating_sub(visible_len);
+                print!(" {}{} ", formatted_file, " ".repeat(pad));
+
                 // align to the left
-                print!(" {:<width$} ", formatted_file, width = max_length);
                 count += 1;
+               // print!(" {:<width$} ", formatted_file, width = max_length);
+                
 
                 // print a new line if we reach the column limit
                 if count % columns == 0 {
