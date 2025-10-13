@@ -13,7 +13,7 @@
     - [ ] `ls -a`
     - [ ] `ls -F`
   - [x] `pwd`
-  - [ ] `cat`
+  - [x] `cat`
   - [ ] `cp`
   - [x] `rm`
     - [x] `rm -r`
