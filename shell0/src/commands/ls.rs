@@ -45,10 +45,10 @@ pub fn execute() {
 
             for (file, is_dir )in files {
                 // format file name based on whether its a directory
-                let formatted_file = if is_dir {
-                    file.green() // directories in green
+                let formatted_file: String = if is_dir {
+                    file.green().to_string() // directories in green
                 } else {
-                    file.normal()
+                    file.normal().to_string()
                 };
 
                 // pad using *raw* visible length to avoid counting ANSI codes
