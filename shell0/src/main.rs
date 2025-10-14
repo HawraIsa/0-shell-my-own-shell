@@ -13,10 +13,28 @@ fn main() {
 
         // create a string to hold user input
         let mut input = String::new();
+
         // read a line of user input from stdin
-        if io::stdin().read_line(&mut input).is_err() {
-            break; // exit the loop on error
+        let bytes_read = io::stdin().read_line(&mut input);
+
+        // handle EOF  of read err
+        match bytes_read {
+            Ok(0) => { // EOF detected
+                println!("{}","\nExiting 0-shell...".red());
+                break; // exit the loop on EOF
+            }
+            Ok(_) => {}
+            Err(_) => { // handle any read errs
+                println!("\nError reading input.");
+                break;
+            }
         }
+        // read a line of user input from stdin
+        // if io::stdin().read_line(&mut input).is_err() {
+        //     // if an error occurs, check if its EOF
+        //     println!("\nExisting shell..."); // print exit message
+        //     break; // exit the loop on EOF
+        // }
 
         // remove trailing whitespace + newline char
         let input = input.trim();

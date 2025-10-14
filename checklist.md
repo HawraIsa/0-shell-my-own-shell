@@ -3,8 +3,8 @@
 #### Core Requirements
 - [x] Display a prompt (`$ `) and wait for user input
 - [x] Parse and execute user commands
-- [ ] Return to the prompt ONLY after command execution completes
-- [ ] Handle Ctrl + D (EOF) to exit the shell
+- [x] Return to the prompt ONLY after command execution completes
+- [x] Handle Ctrl + D (EOF) to exit the shell
 - [ ] Implement the following commands:
   - [x] `echo`
   - [x] `cd`
