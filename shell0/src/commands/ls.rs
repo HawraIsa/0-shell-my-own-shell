@@ -1,8 +1,14 @@
 use std::fs; // file system operations
 //use std::path::Path;
 use colored::Colorize;  // path handling
+//use std::io; // for input/output
 
-pub fn execute() {
+pub fn execute(args: &[&str]) {
+    // check for flags
+    let show_all = args.iter().any(|&arg| arg == "-a");
+    let show_details = args.iter().any(|&arg| arg == "-l");
+    let show_type = args.iter().any(|&arg| arg == "-F");
+
     // read the current directory
     match fs::read_dir(".") {
         Ok(entries) => {
@@ -14,11 +20,12 @@ pub fn execute() {
                     Ok(entry) => {
                         let file_name = entry.file_name().to_string_lossy().into_owned();
                         let is_dir = entry.file_type().map(|ft| ft.is_dir()).unwrap_or(false);
-                        // collect file/directory names
-                        files.push((file_name, is_dir));
 
-                        // print file/directory name
-                        //println!("{}", entry.file_name().to_string_lossy());
+                        // if ls -a OR if file name doesnt start with a dot
+                        if show_all || !file_name.starts_with('.') {
+                            // add to the list of files
+                            files.push((file_name, is_dir));
+                        }
                     } // print err if occurs
                     Err(e) => {
                         eprintln!("ls: {}", e);
@@ -26,9 +33,21 @@ pub fn execute() {
                 }
             }
 
+            // add current (.) and parent (..) directories if -a is set
+            if show_all {
+                files.push((".".to_string(), true));
+                files.push(("..".to_string(), true));
+            }
+
             // sort files a to z
             files.sort_by(|a, b| a.0.cmp(&b.0));
 
+            // handle output based on flags
+            // if show_details {
+            //     // ls -l
+            // } else {
+            //     // ls 
+            // }
             // print files in a formatted grid just like the real ls
             let max_length = files
             .iter()
@@ -38,7 +57,7 @@ pub fn execute() {
 
             // assume a fixed width of 80 chars, ensure >= 1 column
             let col_width = max_length + 2;
-            let mut columns = if col_width == 0 { 1 } else { 80 / col_width };
+            let mut columns = if col_width == 0 { 1 } else { 60 / col_width };
             if columns == 0 { columns = 1; }
 
             let mut count = 0usize;
@@ -51,10 +70,24 @@ pub fn execute() {
                     file.normal().to_string()
                 };
 
+                // append a type indicator if -F is set
+                let type_indicator = if show_type {
+                    if is_dir {
+                        "/"     // append slash for dir's
+                    // } else if file.ends_with(".sh") || file.ends_with(".exe") {
+                    //     "*"     // append asterisk for executable files
+                    // } 
+                    } else {
+                        ""      // no indicator for regular files
+                    }
+                } else {
+                    ""      // no indicator for regular files
+                };
+
                 // pad using *raw* visible length to avoid counting ANSI codes
                 let visible_len = file.chars().count();
                 let pad = max_length.saturating_sub(visible_len);
-                print!(" {}{} ", formatted_file, " ".repeat(pad));
+                print!(" {}{}{} ", formatted_file, type_indicator, " ".repeat(pad));
 
                 // align to the left
                 count += 1;

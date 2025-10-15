@@ -80,5 +80,12 @@ pwd
 # test `ls` command
 ls
 
+# test `ls -a` command
+touch .hiddenfile # ---- outside my shell
+ls -a             # ---- inside my shell
+
+# test `cat` command
+# ---- create a text file called test.txt with (Hello) inside
+cat test.txt
 
 ```

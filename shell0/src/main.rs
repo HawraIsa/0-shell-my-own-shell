@@ -59,7 +59,7 @@ fn main() {
                 }
             },
             "pwd" => commands::pwd::execute(),
-            "ls" => commands::ls::execute(),
+            "ls" => commands::ls::execute(args),
             "cd" => commands::cd::execute(args),
             "rm" => commands::rm::execute(args),
             "mkdir" => commands::mkdir::execute(args),
