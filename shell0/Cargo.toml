@@ -8,4 +8,6 @@ name = "shell0"      # name for the binary
 path = "src/main.rs"  # path to the main file
 
 [dependencies] 
+chrono = "0.4.42"
 colored = "2.0"     # colored crate
+users  = "0.11"    # resolve uid/gid to names in unix

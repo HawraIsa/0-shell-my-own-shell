@@ -8,10 +8,10 @@
 - [ ] Implement the following commands:
   - [x] `echo`
   - [x] `cd`
-  - [ ] `ls`
-    - [ ] `ls -l`
-    - [ ] `ls -a`
-    - [ ] `ls -F`
+  - [x] `ls`
+    - [x] `ls -l`
+    - [x] `ls -a`
+    - [x] `ls -F`
   - [x] `pwd`
   - [x] `cat`
   - [ ] `cp`
