@@ -65,6 +65,7 @@ fn main() {
             "mkdir" => commands::mkdir::execute(args),
             "cat" => commands::cat::execute(args),
             "mv" => commands::mv::execute(args),
+            "cp" => commands::cp::execute(args),
             _ => println!("{}: command not found", command.yellow()),
         }
 
