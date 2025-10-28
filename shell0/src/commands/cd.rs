@@ -5,7 +5,7 @@ use colored::Colorize;
 pub fn execute(args: &[&str]) {
     // check if exactly one argument is provided
     if args.len() != 1 {
-        println!("cd: expected one argument");
+        println!("{}", "cd: expected one argument".red());
         return; // exit if the argument count is incorrect
     }
     // create a Path object from the argument

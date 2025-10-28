@@ -30,4 +30,4 @@
 - [ ] Implement command chaining with `;`
 - [ ] Implement I/O redirection
 - [ ] Support for environment variables
-- [ ] Implement a -help- command
+- [x] Implement a -help- command

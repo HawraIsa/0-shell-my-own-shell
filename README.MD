@@ -3,6 +3,14 @@
 ## Overview
 `0-shell` is a small unix-like shell implemented from scratch in Rust, designed to run some core unix commands.
 
+## Table of Contents
+- [Overview](#overview)
+- [Features](#features)
+- [Installation](#installation)
+- [File Structure](#file-structure)
+- [Testing Some Commands](#testing-some-commands)
+- [Bonus](#bonus)
+
 ## Features
 - Display a prompt (`$ `) and wait for user input.
 - parse & excute basic unix commands :
@@ -16,7 +24,7 @@
     - `mv`
     - `mkdir`
     - `exit`
-- handle EOF (Ctrl + D) to exit the shell
+- handle EOF `Ctrl + D` to exit the shell
 - provide error messages for unrecognized commands.
 
 > **NOTE** : No external binaries or system calls that spawn them
@@ -41,7 +49,7 @@ Command '<name>' not found
     cd 0-shell
     cd shell0
 
-    # run shell
+    # run my shell
     cargo run --bin shell0
 
 ```
@@ -63,7 +71,7 @@ shell0/
     │   ├── mv.rs       # `mv`   (move/rename file)
     │   └── cp.rs       # `cp`   (copy file)
 
-## Testing All Commands
+## Testing Some Commands
 
 ```bash
 # run shell
@@ -88,4 +96,10 @@ ls -a             # ---- inside my shell
 # ---- create a text file called test.txt with (Hello) inside
 cat test.txt
 
+# to see all commands and how to use them
+help
+
 ```
+
+## Bonus
+you may check `checklist.md` file to see whats achieved including bonus tasks.
