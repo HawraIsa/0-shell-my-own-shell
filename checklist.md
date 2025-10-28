@@ -5,7 +5,7 @@
 - [x] Parse and execute user commands
 - [x] Return to the prompt ONLY after command execution completes
 - [x] Handle Ctrl + D (EOF) to exit the shell
-- [ ] Implement the following commands:
+- [x] Implement the following commands:
   - [x] `echo`
   - [x] `cd`
   - [x] `ls`
@@ -14,7 +14,7 @@
     - [x] `ls -F`
   - [x] `pwd`
   - [x] `cat`
-  - [ ] `cp`
+  - [x] `cp`
   - [x] `rm`
     - [x] `rm -r`
   - [x] `mv`
@@ -26,7 +26,7 @@
 - [ ] Handle Ctrl + C
 - [ ] Implement command history
 - [ ] Implement auto-completion
-- [ ] Support for colorized output
+- [x] Support for colorized output
 - [ ] Implement command chaining with `;`
 - [ ] Implement I/O redirection
 - [ ] Support for environment variables

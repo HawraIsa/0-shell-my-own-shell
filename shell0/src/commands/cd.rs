@@ -1,6 +1,6 @@
 use std::env;
 use std::path::Path;
-//use colored::Colorize;
+use colored::Colorize;
 
 pub fn execute(args: &[&str]) {
     // check if exactly one argument is provided
@@ -14,6 +14,6 @@ pub fn execute(args: &[&str]) {
     //change the current directory
     match env::set_current_dir(&new_dir) {
         Ok(_) => {},    // success
-        Err(e) => println!("cd: {}", e),
+        Err(e) => eprintln!("{}: {}", "cd".red(), e.to_string().yellow()),
     }
 }

@@ -29,12 +29,6 @@ fn main() {
                 break;
             }
         }
-        // read a line of user input from stdin
-        // if io::stdin().read_line(&mut input).is_err() {
-        //     // if an error occurs, check if its EOF
-        //     println!("\nExisting shell..."); // print exit message
-        //     break; // exit the loop on EOF
-        // }
 
         // remove trailing whitespace + newline char
         let input = input.trim();
