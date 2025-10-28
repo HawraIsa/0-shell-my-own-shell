@@ -74,7 +74,7 @@ shell0/
 ## Testing Some Commands
 
 ```bash
-# run shell
+# cd shell0 then run shell
 cargo run --bin shell0
 
 # test `echo` command
